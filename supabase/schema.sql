@@ -41,3 +41,7 @@ create policy "Allow public update on portfolio_settings"
   for update
   using (id = 1)
   with check (id = 1);
+
+-- Table permissions for the public anon key (required, policies alone are not enough)
+grant select, insert, update on public.portfolio_settings to anon;
+grant select, insert, update on public.portfolio_settings to authenticated;
