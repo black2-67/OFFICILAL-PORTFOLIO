@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/lib/portfolio-context";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { GuideBot } from "@/components/ui/guide-bot";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -62,6 +63,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#050505] font-sans text-[#f5f5f7] antialiased">
         <ScrollProgress />
+        <GuideBot />
         <PortfolioProvider>{children}</PortfolioProvider>
       </body>
     </html>
