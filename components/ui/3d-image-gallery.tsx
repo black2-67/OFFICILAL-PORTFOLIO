@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Stars, Sparkles } from "@react-three/drei";
 import {
-import { img } from "@/lib/images";
   ChevronLeft,
   ChevronRight,
   Download,
@@ -15,6 +14,7 @@ import { img } from "@/lib/images";
   Orbit,
   X,
 } from "lucide-react";
+import { img } from "@/lib/images";
 import { FAVORITES_STORAGE_KEY } from "@/lib/config";
 import type { GalleryCardItem } from "@/lib/portfolio-data";
 import { SmartImage } from "./smart-image";

@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-import { img } from "@/lib/images";
   ArrowDown,
   ArrowLeft,
   ArrowUp,
@@ -16,6 +15,7 @@ import { img } from "@/lib/images";
   Save,
   Trash2,
 } from "lucide-react";
+import { img } from "@/lib/images";
 import { ADMIN_PASSWORD } from "@/lib/config";
 import type {
   LinkIconName,
