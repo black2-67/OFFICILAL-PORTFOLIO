@@ -19,6 +19,7 @@ import { AxoShowroom } from "./axo-showroom";
 import { LinksSection } from "./links-section";
 import { SkillsSection } from "./skills-section";
 import { Reveal } from "./reveal";
+import { Ecosystem, LiquidGlassLab } from "./ecosystem";
 
 function SectionLoader({ label }: { label: string }) {
   return (
@@ -210,12 +211,16 @@ export function PortfolioHome() {
           <StatsStrip stats={data.stats} />
         </Reveal>
 
+        <Ecosystem />
+
         {/* 5. DARK GALLERY — 3D Stellar Card Gallery */}
         <section id="gallery" className="scroll-mt-24 py-20 sm:py-28">
           <Reveal>
             <StellarCardGallerySingle items={data.gallery} />
           </Reveal>
         </section>
+
+        <LiquidGlassLab />
 
         {/* 6. AXO FAMILY SHOWROOM */}
         <section id="showroom" className="scroll-mt-24 py-20 sm:py-28">
