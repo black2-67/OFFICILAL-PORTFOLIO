@@ -26,11 +26,11 @@ export function SoundGuide() {
     if (!enabledRef.current || typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.92;
-    u.pitch = 0.75;
+    u.rate = 1.0;
+    u.pitch = 1.15;
     u.volume = 1;
     const voices = window.speechSynthesis.getVoices();
-    const deep = voices.find((v) => /male|david|daniel|google uk english male/i.test(v.name)) || voices.find((v) => v.lang.startsWith("en"));
+    const deep = voices.find((v) => /female|zira|samantha|aria|jenny|google us english/i.test(v.name)) || voices.find((v) => v.lang.startsWith("en"));
     if (deep) u.voice = deep;
     window.speechSynthesis.speak(u);
   };
