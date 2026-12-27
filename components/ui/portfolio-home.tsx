@@ -173,6 +173,23 @@ export function PortfolioHome() {
           </div>
         </section>
 
+
+        {/* Animated marquee strip */}
+        <div aria-hidden="true" className="relative overflow-hidden border-y border-white/10 bg-white/[0.02] py-4">
+          <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap font-display text-sm font-semibold uppercase tracking-[0.3em] text-white/50">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="flex items-center gap-8">
+                {["200+ Websites", "150+ Apps", "Dark Gallery", "18 Characters", "One Root", "WASI-BAJWA", "Developer", "Creator"].map((word) => (
+                  <span key={word} className="flex items-center gap-8">
+                    <span>{word}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_12px_rgba(229,9,20,0.9)]" />
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* 3. FEATURED WORK — Curved Lens Carousel */}
         <section id="work" className="scroll-mt-24 py-20 sm:py-28">
           <Reveal>

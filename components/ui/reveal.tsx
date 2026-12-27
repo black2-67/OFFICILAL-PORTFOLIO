@@ -51,10 +51,11 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={cn("transition-all duration-700 will-change-transform", className)}
+      className={cn("transition-all duration-[900ms] will-change-transform", className)}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${yOffset}px, 0)`,
+        transform: visible ? "translate3d(0, 0, 0) scale(1)" : `translate3d(0, ${yOffset + 18}px, 0) scale(0.965)`,
+        filter: visible ? "blur(0px)" : "blur(7px)",
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
       }}

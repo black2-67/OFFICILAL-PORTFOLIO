@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/lib/portfolio-context";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -60,6 +61,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#050505] font-sans text-[#f5f5f7] antialiased">
+        <ScrollProgress />
         <PortfolioProvider>{children}</PortfolioProvider>
       </body>
     </html>

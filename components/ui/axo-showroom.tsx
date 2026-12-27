@@ -53,10 +53,10 @@ export function AxoShowroom({
   useEffect(() => {
     const updateRadius = () => {
       const w = window.innerWidth;
-      if (w < 480) setRadius(320);
-      else if (w < 768) setRadius(420);
-      else if (w < 1100) setRadius(540);
-      else setRadius(680);
+      if (w < 480) setRadius(560);
+      else if (w < 768) setRadius(620);
+      else if (w < 1100) setRadius(700);
+      else setRadius(760);
     };
     updateRadius();
     window.addEventListener("resize", updateRadius);
@@ -281,7 +281,7 @@ export function AxoShowroom({
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             ref={ringRef}
-            className="relative h-[320px] w-[210px] sm:h-[360px] sm:w-[240px]"
+            className="relative h-[330px] w-[185px] sm:h-[370px] sm:w-[225px]"
             style={{
               transformStyle: "preserve-3d",
               transform: `translateZ(-${radius}px) rotateY(0deg)`,
@@ -295,7 +295,7 @@ export function AxoShowroom({
               // Angular distance from front for subtle opacity/depth cue
               const rawDiff = Math.abs(((idx - focusedIndex + count) % count));
               const dist = Math.min(rawDiff, count - rawDiff);
-              const opacity = Math.max(0.28, 1 - dist * 0.14);
+              const opacity = dist > 3 ? 0 : Math.max(0.25, 1 - dist * 0.22);
 
               return (
                 <button
@@ -307,6 +307,10 @@ export function AxoShowroom({
                       isLeader ? "scale(1.12)" : isFocused ? "scale(1.06)" : "scale(0.95)"
                     }`,
                     opacity,
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
+                    pointerEvents: dist > 3 ? "none" : "auto",
+                    zIndex: 20 - dist,
                   }}
                   className={cn(
                     "group absolute inset-0 flex flex-col overflow-hidden rounded-[1.5rem] border text-left transition-[box-shadow,border-color,opacity] duration-500 backface-hidden",
