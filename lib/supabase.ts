@@ -5,6 +5,7 @@ import {
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from "./config";
+import { IMAGES, img } from "./images";
 import {
   DEFAULT_PORTFOLIO_DATA,
   type PortfolioSettings,
@@ -30,6 +31,31 @@ export function getSupabaseClient(): SupabaseClient | null {
     });
   }
   return cachedClient;
+}
+
+
+// Embedded images are huge data URIs; store only their /images path in
+// Supabase/localStorage and expand back to the data URI on load.
+const PATH_BY_DATA = new Map(Object.entries(IMAGES).map(([path, data]) => [data, path]));
+function shrinkImages<T>(value: T): T {
+  if (typeof value === "string") return (PATH_BY_DATA.get(value) ?? value) as T;
+  if (Array.isArray(value)) return value.map(shrinkImages) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, shrinkImages(v)])
+    ) as T;
+  }
+  return value;
+}
+function expandImages<T>(value: T): T {
+  if (typeof value === "string") return img(value) as T;
+  if (Array.isArray(value)) return value.map(expandImages) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, expandImages(v)])
+    ) as T;
+  }
+  return value;
 }
 
 function mergeWithDefaults(partial: Partial<PortfolioSettings>): PortfolioSettings {
@@ -77,7 +103,7 @@ export async function loadPortfolioSettings(): Promise<{
 
       if (!error && data?.data) {
         return {
-          data: mergeWithDefaults(data.data as Partial<PortfolioSettings>),
+          data: mergeWithDefaults(expandImages(data.data) as Partial<PortfolioSettings>),
           source: "supabase",
         };
       }
@@ -92,7 +118,7 @@ export async function loadPortfolioSettings(): Promise<{
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<PortfolioSettings>;
         return {
-          data: mergeWithDefaults(parsed),
+          data: mergeWithDefaults(expandImages(parsed)),
           source: "local",
         };
       }
@@ -110,7 +136,7 @@ export async function savePortfolioSettings(
   // Always mirror locally for instant reload resilience
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nextData));
+      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(shrinkImages(nextData)));
     } catch {
       // Ignore quota errors
     }
@@ -129,7 +155,7 @@ export async function savePortfolioSettings(
     const { error } = await client.from("portfolio_settings").upsert(
       {
         id: PORTFOLIO_ROW_ID,
-        data: nextData,
+        data: shrinkImages(nextData),
         updated_at: new Date().toISOString(),
       },
       { onConflict: "id" }
