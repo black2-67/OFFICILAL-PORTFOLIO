@@ -5,6 +5,7 @@ import { PortfolioProvider } from "@/lib/portfolio-context";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { GuideBot } from "@/components/ui/guide-bot";
 import { EmberParticles, IntroSplash } from "@/components/ui/attraction";
+import { SoundGuide } from "@/components/ui/sound-guide";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -67,6 +68,7 @@ export default function RootLayout({
         <GuideBot />
         <EmberParticles />
         <IntroSplash />
+        <SoundGuide />
         <PortfolioProvider>{children}</PortfolioProvider>
       </body>
     </html>
