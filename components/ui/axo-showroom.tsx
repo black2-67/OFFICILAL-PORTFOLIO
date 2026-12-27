@@ -328,9 +328,9 @@ export function AxoShowroom({
                       alt={`${char.name} — ${char.title}`}
                       title={char.name}
                       accent={isLeader ? "#F5C542" : char.accent}
-                      imgClassName="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      imgClassName="object-cover object-top brightness-[0.82] contrast-[1.12] saturate-[1.1] transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/20" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/45 to-black/45" />
 
                     {/* Top badges: Logo + Number / Crown */}
                     <div className="absolute inset-x-3 top-3 flex items-start justify-between">
@@ -364,10 +364,10 @@ export function AxoShowroom({
                       >
                         {char.name}
                       </h3>
-                      <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/65">
+                      <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/80">
                         {char.title}
                       </p>
-                      <p className="mt-2 line-clamp-2 text-[11px] italic leading-snug text-white/55">
+                      <p className="mt-2 line-clamp-2 text-[11px] italic leading-snug text-white/75">
                         &ldquo;{char.line}&rdquo;
                       </p>
                     </div>
