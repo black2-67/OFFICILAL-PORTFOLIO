@@ -339,14 +339,6 @@ export function PortfolioHome() {
           <p className="text-xs tracking-wide text-white/55 sm:text-sm">
             {data.footerText}
           </p>
-
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 transition-colors hover:border-[#E50914]/40 hover:text-white/80"
-          >
-            <Lock className="h-3 w-3" />
-            Admin
-          </Link>
         </div>
       </footer>
     </div>
